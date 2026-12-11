@@ -68,15 +68,17 @@ export function Navbar() {
       animate={{ y: 0 }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       className={cn(
-        "fixed top-0 inset-x-0 z-40 transition-all duration-500",
-        scrolled ? "py-4" : "py-6"
+        "fixed top-0 inset-x-0 z-40 border-b border-foreground/15 dark:border-white/20 bg-background/80 px-4 py-3 backdrop-blur-md sm:px-6 transition-all duration-300",
+        scrolled
+          ? "md:border-b md:border-foreground/15 md:bg-background/80 md:px-0 md:py-3 md:backdrop-blur-md md:shadow-lg md:shadow-black/20"
+          : "md:border-b-0 md:bg-transparent md:px-0 md:py-6 md:backdrop-blur-none"
       )}
     >
-      <div className="container mx-auto max-w-6xl flex items-center justify-between px-6 md:justify-center">
+      <div className="container mx-auto max-w-6xl flex items-center justify-between md:px-6 md:justify-center">
         <a
           href="#about"
           onClick={(e) => handleClick(e, "#about")}
-          className="md:hidden overflow-hidden rounded-full border border-white/15 bg-black/20 p-1 shadow-lg shadow-black/20 backdrop-blur-md transition-transform duration-300 hover:scale-105"
+          className="md:hidden overflow-hidden rounded-full border border-foreground/15 dark:border-white/20 bg-background/80 p-0.5 transition-transform duration-300 hover:scale-105"
         >
           <img
             src="/profile-photo.jpg"
@@ -86,8 +88,10 @@ export function Navbar() {
         </a>
 
         <nav className={cn(
-          "hidden items-center gap-1 rounded-full px-4 py-2 transition-all duration-500 md:flex",
-          scrolled ? "glass-panel shadow-lg shadow-black/20" : "bg-transparent"
+          "hidden items-center gap-1 rounded-full border px-4 transition-all duration-300 md:flex",
+          scrolled
+            ? "border-transparent bg-transparent py-1 shadow-none"
+            : "border-foreground/10 dark:border-white/12 bg-background/80 py-2 backdrop-blur-md shadow-sm shadow-black/10"
         )}>
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.href.substring(1);
@@ -123,10 +127,7 @@ export function Navbar() {
             <Button
               variant="outline"
               size="icon"
-              className={cn(
-                "h-11 w-11 rounded-full border-white/10 backdrop-blur-md md:hidden",
-                scrolled ? "bg-black/40 text-foreground" : "bg-black/20 text-foreground"
-              )}
+              className="h-11 w-11 rounded-full border-foreground/15 dark:border-white/20 bg-background/80 text-foreground hover:border-primary/40 hover:bg-primary/10 md:hidden"
             >
               <Menu className="h-5 w-5" />
               <span className="sr-only">Open navigation menu</span>
@@ -134,7 +135,7 @@ export function Navbar() {
           </SheetTrigger>
           <SheetContent
             side="top"
-            className="border-white/10 bg-slate-950/95 px-5 pb-8 pt-14 text-foreground backdrop-blur-xl"
+            className="border-x-0 border-t-0 border-b border-foreground/15 dark:border-white/20 bg-background/80 px-5 pb-8 pt-14 text-foreground backdrop-blur-xl"
           >
             <SheetHeader className="sr-only">
               <SheetTitle>Navigation</SheetTitle>
@@ -158,8 +159,8 @@ export function Navbar() {
                       className={cn(
                         "rounded-2xl border px-4 py-4 text-base font-medium transition-all duration-300",
                         isActive
-                          ? "border-primary/40 bg-primary/15 text-foreground"
-                          : "border-white/8 bg-white/5 text-muted-foreground hover:border-primary/25 hover:text-foreground"
+                          ? "border-primary/45 bg-primary/15 text-foreground"
+                          : "border-foreground/10 dark:border-white/10 bg-background/80 text-foreground/85 hover:border-primary/35 hover:text-foreground"
                       )}
                     >
                       {item.label}

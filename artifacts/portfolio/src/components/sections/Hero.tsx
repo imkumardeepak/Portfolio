@@ -4,6 +4,7 @@ import { AnimatedShinyText } from "@/components/ui/animated-shiny-text";
 import { AuroraText } from "@/components/ui/aurora-text";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { Globe } from "@/components/ui/globe";
+import { Particles } from "@/components/ui/particles";
 import { ShimmerButton } from "@/components/ui/shimmer-button";
 import { yearsLabel } from "@/lib/experience";
 
@@ -45,6 +46,15 @@ export function Hero() {
         style={{
           background: "linear-gradient(to bottom, transparent, hsl(250,38%,3%))",
         }}
+      />
+
+      {/* Ambient starfield particles across the hero sky */}
+      <Particles
+        quantity={45}
+        ease={70}
+        size={0.7}
+        color="#c4b5fd"
+        className="absolute inset-0 z-[2] opacity-70"
       />
 
       {/* Aligned Split Content + Globe */}
@@ -141,8 +151,15 @@ export function Hero() {
           </div>
 
           {/* Magic UI WebGL globe stage (single instance: ambient backdrop on mobile, aligned split on desktop) */}
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-20 lg:static lg:col-span-5 lg:opacity-100 lg:pointer-events-auto">
-            <Globe className="w-[min(110vw,540px)] lg:w-full lg:max-w-[540px]" />
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-20 lg:relative lg:col-span-5 lg:opacity-100 lg:pointer-events-auto">
+            <Particles
+              quantity={95}
+              ease={60}
+              size={0.95}
+              color="#c4b5fd"
+              className="hidden lg:block absolute -inset-10 z-0 opacity-95 [mask-image:radial-gradient(circle_at_center,white_45%,transparent_80%)]"
+            />
+            <Globe className="relative z-10 w-[min(110vw,540px)] lg:w-full lg:max-w-[540px]" />
           </div>
         </div>
       </div>
