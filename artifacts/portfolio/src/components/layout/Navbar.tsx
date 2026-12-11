@@ -72,7 +72,7 @@ export function Navbar() {
         scrolled ? "py-4" : "py-6"
       )}
     >
-      <div className="container mx-auto flex items-center justify-between px-4 sm:px-6 md:justify-center">
+      <div className="container mx-auto max-w-6xl flex items-center justify-between px-6 md:justify-center">
         <a
           href="#about"
           onClick={(e) => handleClick(e, "#about")}

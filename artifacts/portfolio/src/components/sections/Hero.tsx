@@ -32,116 +32,118 @@ export function Hero() {
       id="hero"
       className="relative min-h-screen flex items-center justify-center pt-20 pb-12 px-6 overflow-hidden"
     >
-      {/* Magic UI WebGL globe */}
-      <div className="absolute inset-0 z-0">
-        <Globe className="absolute left-1/2 top-[40%] w-[min(115vw,600px)] -translate-x-1/2 -translate-y-1/2 opacity-20 md:left-[80%] md:top-1/2 md:w-[min(52vw,680px)] md:opacity-35 lg:left-[78%] lg:opacity-90" />
-      </div>
-
-      {/* Vignette */}
+      {/* Atmospheric vignette */}
       <div
         className="absolute inset-0 z-[1] pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 55% 100% at 70% 50%, transparent 30%, hsl(250,38%,3%) 75%)",
+            "radial-gradient(ellipse 65% 90% at 70% 50%, transparent 30%, hsl(250,38%,3%) 80%)",
         }}
       />
       <div
-        className="absolute bottom-0 left-0 right-0 h-48 z-[1] pointer-events-none"
+        className="absolute bottom-0 left-0 right-0 h-40 z-[1] pointer-events-none"
         style={{
           background: "linear-gradient(to bottom, transparent, hsl(250,38%,3%))",
         }}
       />
 
-      {/* Content */}
-      <div className="container mx-auto max-w-5xl relative z-10 pointer-events-none">
-        <div className="flex flex-col items-start gap-8 max-w-2xl pointer-events-auto">
+      {/* Aligned Split Content + Globe */}
+      <div className="container mx-auto max-w-6xl relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10">
+          <div className="lg:col-span-7 flex flex-col items-start gap-7 max-w-2xl relative z-10">
 
-          {/* Status badge */}
-          <BlurFade inView={false} delay={0.08} className="flex items-center gap-3">
-            <div className="relative flex items-center gap-2">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
-              </span>
-              <AnimatedShinyText className="mx-0 max-w-none text-emerald-400/90 via-white/95 font-mono text-sm tracking-widest uppercase">
-                Open to relocation across India
-              </AnimatedShinyText>
-            </div>
-          </BlurFade>
-
-          {/* Name */}
-          <div className="space-y-3">
-            <BlurFade inView={false} delay={0.16}>
-              <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter">
-                Deepak Verma
-              </h1>
+            {/* Status badge */}
+            <BlurFade inView={false} delay={0.08} className="flex items-center gap-3">
+              <div className="inline-flex items-center gap-2 rounded-full glass-panel border border-emerald-500/25 px-3.5 py-1.5">
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+                </span>
+                <AnimatedShinyText className="mx-0 max-w-none text-emerald-400/90 via-white/95 font-mono text-xs sm:text-sm tracking-widest uppercase">
+                  Open to relocation across India
+                </AnimatedShinyText>
+              </div>
             </BlurFade>
 
-            <BlurFade inView={false} delay={0.24}>
-              <h2 className="text-xl md:text-3xl font-medium text-muted-foreground max-w-xl">
-                Senior Full Stack{" "}
-                <AuroraText
-                  colors={["#a78bfa", "#c4b5fd", "#2dd4bf", "#8c5aff"]}
-                  className="font-semibold"
+            {/* Name */}
+            <div className="space-y-3">
+              <BlurFade inView={false} delay={0.16}>
+                <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter">
+                  Deepak Verma
+                </h1>
+              </BlurFade>
+
+              <BlurFade inView={false} delay={0.24}>
+                <h2 className="text-xl md:text-3xl font-medium text-muted-foreground max-w-xl">
+                  Senior Full Stack{" "}
+                  <AuroraText
+                    colors={["#a78bfa", "#c4b5fd", "#2dd4bf", "#8c5aff"]}
+                    className="font-semibold"
+                  >
+                    .NET Developer
+                  </AuroraText>
+                </h2>
+              </BlurFade>
+            </div>
+
+            {/* Bio */}
+            <BlurFade inView={false} delay={0.32}>
+              <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed">
+                Senior Software Engineer at NeoSOFT, with {yearsLabel()} years across
+                enterprise development. I build insurance platforms and industrial
+                applications with .NET, React, secure APIs, and event-driven integrations.
+              </p>
+            </BlurFade>
+
+            {/* Tech badges */}
+            <BlurFade inView={false} delay={0.4} className="flex flex-wrap gap-2">
+              {TECH_BADGES.map((badge) => (
+                <span
+                  key={badge}
+                  className="px-3 py-1 text-xs font-mono rounded-full border border-primary/30 bg-primary/10 text-primary/90 hover:bg-primary/20 hover:border-primary/50 transition-all duration-200"
                 >
-                  .NET Developer
-                </AuroraText>
-              </h2>
+                  {badge}
+                </span>
+              ))}
+            </BlurFade>
+
+            {/* CTA + Social */}
+            <BlurFade
+              inView={false}
+              delay={0.48}
+              className="flex flex-col sm:flex-row items-start sm:items-center gap-6 mt-1 w-full sm:w-auto"
+            >
+              <ShimmerButton
+                href="#projects"
+                className="min-h-[44px] px-8 py-3 text-sm font-medium w-full sm:w-auto shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-shadow duration-300"
+              >
+                View my work
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+              </ShimmerButton>
+
+              <div className="flex items-center gap-5">
+                {SOCIAL_LINKS.map(({ href, icon: Icon, label }) => (
+                  <motion.a
+                    key={label}
+                    href={href}
+                    target={href.startsWith("http") ? "_blank" : undefined}
+                    rel="noreferrer"
+                    className="text-muted-foreground hover:text-primary transition-colors duration-200 p-1"
+                    whileHover={shouldReduceMotion ? {} : { scale: 1.15, y: -2 }}
+                    whileTap={shouldReduceMotion ? {} : { scale: 0.95 }}
+                  >
+                    <span className="sr-only">{label}</span>
+                    <Icon className="w-5 h-5" />
+                  </motion.a>
+                ))}
+              </div>
             </BlurFade>
           </div>
 
-          {/* Bio */}
-          <BlurFade inView={false} delay={0.32}>
-            <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed">
-              Senior Software Engineer at NeoSOFT, with {yearsLabel()} years across
-              enterprise development. I build insurance platforms and industrial
-              applications with .NET, React, secure APIs, and event-driven integrations.
-            </p>
-          </BlurFade>
-
-          {/* Tech badges */}
-          <BlurFade inView={false} delay={0.4} className="flex flex-wrap gap-2">
-            {TECH_BADGES.map((badge) => (
-              <span
-                key={badge}
-                className="px-3 py-1 text-xs font-mono rounded-full border border-primary/30 bg-primary/10 text-primary/90 hover:bg-primary/20 hover:border-primary/50 transition-all duration-200"
-              >
-                {badge}
-              </span>
-            ))}
-          </BlurFade>
-
-          {/* CTA + Social */}
-          <BlurFade
-            inView={false}
-            delay={0.48}
-            className="flex flex-col sm:flex-row items-start sm:items-center gap-6 mt-2"
-          >
-            <ShimmerButton
-              href="#projects"
-              className="px-8 py-3 text-sm font-medium w-full sm:w-auto shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-shadow duration-300"
-            >
-              View my work
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-            </ShimmerButton>
-
-            <div className="flex items-center gap-5">
-              {SOCIAL_LINKS.map(({ href, icon: Icon, label }) => (
-                <motion.a
-                  key={label}
-                  href={href}
-                  target={href.startsWith("http") ? "_blank" : undefined}
-                  rel="noreferrer"
-                  className="text-muted-foreground hover:text-primary transition-colors duration-200 p-1"
-                  whileHover={shouldReduceMotion ? {} : { scale: 1.15, y: -2 }}
-                  whileTap={shouldReduceMotion ? {} : { scale: 0.95 }}
-                >
-                  <span className="sr-only">{label}</span>
-                  <Icon className="w-5 h-5" />
-                </motion.a>
-              ))}
-            </div>
-          </BlurFade>
+          {/* Magic UI WebGL globe stage (single instance: ambient backdrop on mobile, aligned split on desktop) */}
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-20 lg:static lg:col-span-5 lg:opacity-100 lg:pointer-events-auto">
+            <Globe className="w-[min(110vw,540px)] lg:w-full lg:max-w-[540px]" />
+          </div>
         </div>
       </div>
 

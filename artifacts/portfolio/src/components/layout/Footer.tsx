@@ -43,7 +43,7 @@ export function Footer() {
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent"
       />
 
-      <div className="container mx-auto max-w-5xl space-y-7 sm:space-y-10">
+      <div className="container mx-auto max-w-6xl space-y-7 sm:space-y-10">
         {/* Main responsive row */}
         <div className="flex flex-col items-center text-center md:flex-row md:items-center md:justify-between md:text-left gap-8">
           {/* Identity & availability */}

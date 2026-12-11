@@ -1,7 +1,8 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { TrendingUp, Users, Zap } from "lucide-react";
-import { BlurFade } from "@/components/ui/blur-fade";
+import { SectionHeader } from "@/components/layout/SectionHeader";
 import { MagicCard } from "@/components/ui/magic-card";
+import { ShineBorder } from "@/components/ui/shine-border";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -47,38 +48,48 @@ export function Experience() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section id="experience" className="py-28 px-6 relative">
-      <div className="container mx-auto max-w-4xl">
-        <BlurFade className="mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-2">
-            Where I've been.
-          </h2>
-          <div className="w-20 h-1 bg-secondary rounded-full" />
-        </BlurFade>
+    <section id="experience" className="py-24 md:py-28 px-6 relative">
+      <div className="container mx-auto max-w-6xl">
+        <SectionHeader
+          eyebrow="Career Timeline"
+          title="Where I've been."
+        />
 
         <div className="relative">
-          {/* Timeline line */}
-          <div className="absolute left-0 md:left-[12rem] top-3 bottom-3 w-px bg-gradient-to-b from-primary/40 via-border to-transparent hidden md:block" />
+          {/* Timeline vertical rail — aligned cleanly on desktop & mobile */}
+          <div
+            aria-hidden="true"
+            className="hidden md:block absolute left-[13.5rem] top-4 bottom-4 w-px bg-gradient-to-b from-primary/50 via-border to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="md:hidden absolute left-[11px] top-4 bottom-4 w-px bg-gradient-to-b from-primary/50 via-border to-transparent"
+          />
 
-          <div className="space-y-10">
+          <div className="space-y-8">
             {EXPERIENCES.map((exp, index) => (
               <motion.div
                 key={`${exp.company}-${exp.date}`}
-                initial={{ opacity: 0, x: shouldReduceMotion ? 0 : -24 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.6, delay: index * 0.12, ease: EASE }}
+                transition={{ duration: 0.55, delay: index * 0.1, ease: EASE }}
                 className="group relative pl-8 md:pl-0"
               >
-                <div className="md:hidden absolute left-[9px] top-4 bottom-[-40px] w-px bg-border" />
-                <div className="grid grid-cols-1 md:grid-cols-[12rem_auto] gap-4 md:gap-10 relative">
-                  {/* Timeline dot — desktop */}
-                  <div className="absolute left-[-32px] md:right-[-1.25rem] top-[1.6rem] w-3 h-3 rounded-full bg-primary z-10 hidden md:block shadow-[0_0_10px_rgba(140,90,255,0.8)]" />
-                  {/* Timeline dot — mobile */}
-                  <div className="absolute left-[5px] top-[1.35rem] w-2.5 h-2.5 rounded-full bg-primary z-10 md:hidden" />
+                <div className="grid grid-cols-1 md:grid-cols-[12.25rem_1fr] gap-3 md:gap-10 relative">
+                  {/* Timeline dot — desktop centered on left-[13.5rem] */}
+                  <div
+                    aria-hidden="true"
+                    className="hidden md:block absolute left-[13.5rem] -translate-x-1/2 top-6 w-3 h-3 rounded-full bg-primary z-10 shadow-[0_0_12px_rgba(140,90,255,0.85)] ring-4 ring-background"
+                  />
+                  {/* Timeline dot — mobile centered on left-[11px] */}
+                  <div
+                    aria-hidden="true"
+                    className="md:hidden absolute left-[-21px] top-1.5 w-2.5 h-2.5 rounded-full bg-primary z-10 ring-4 ring-background"
+                  />
 
                   {/* Date */}
-                  <div className="text-muted-foreground font-mono text-xs pt-5 md:text-right pr-6 flex-shrink-0 leading-tight">
+                  <div className="text-muted-foreground font-mono text-xs md:pt-5 md:text-right leading-tight">
                     {exp.date}
                   </div>
 
@@ -87,17 +98,24 @@ export function Experience() {
                     whileHover={shouldReduceMotion ? {} : { y: -3, transition: { duration: 0.2 } }}
                     className="h-full rounded-2xl"
                   >
-                    <MagicCard className="h-full" contentClassName="p-6 md:p-8">
+                    <MagicCard className="relative h-full border-white/8" contentClassName="p-6 md:p-8">
+                      {index === 0 && (
+                        <ShineBorder
+                          shineColor={["#a78bfa", "#2dd4bf", "#8c5aff"]}
+                          borderWidth={1.5}
+                          duration={14}
+                        />
+                      )}
                       <h3 className="text-lg font-bold text-foreground mb-0.5">{exp.role}</h3>
                       <div className="text-primary font-medium text-sm mb-4">{exp.company}</div>
                       <p className="text-muted-foreground text-sm mb-5 leading-relaxed">{exp.description}</p>
 
                       {/* Achievement highlights */}
                       {exp.achievements.length > 0 && (
-                        <div className="flex flex-wrap gap-3 mb-5">
+                        <div className="flex flex-wrap gap-2.5 mb-5">
                           {exp.achievements.map(({ icon: Icon, text }) => (
-                            <div key={text} className="flex items-center gap-1.5 text-xs text-emerald-400/90 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
-                              <Icon className="w-3 h-3" />
+                            <div key={text} className="flex items-center gap-1.5 text-xs text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
+                              <Icon className="w-3 h-3 text-emerald-400" />
                               {text}
                             </div>
                           ))}

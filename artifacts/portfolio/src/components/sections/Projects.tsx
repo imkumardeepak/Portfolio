@@ -10,8 +10,7 @@ import {
   Search,
 } from "lucide-react";
 
-import { AnimatedShinyText } from "@/components/ui/animated-shiny-text";
-import { BlurFade } from "@/components/ui/blur-fade";
+import { SectionHeader } from "@/components/layout/SectionHeader";
 import { BorderBeam } from "@/components/ui/border-beam";
 import {
   Dialog,
@@ -212,70 +211,63 @@ export function Projects() {
   const hiddenTechCount = Math.max(0, activeProject.tech.length - visibleTech.length);
 
   return (
-    <section id="projects" className="py-28 px-6 relative">
+    <section id="projects" className="py-24 md:py-28 px-6 relative">
       <div className="container mx-auto max-w-6xl">
         {/* Section header + domain filter */}
-        <BlurFade className="mb-12 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div>
-            <div className="inline-flex items-center gap-2 mb-3 px-3.5 py-1 rounded-full glass-panel border border-primary/25">
-              <AnimatedShinyText className="mx-0 max-w-none text-primary/90 via-white/95 text-xs font-mono uppercase tracking-widest">
-                Selected Engineering Work
-              </AnimatedShinyText>
-            </div>
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight">
-              Things I&apos;ve built.
-            </h2>
-          </div>
+        <SectionHeader
+          eyebrow="Selected Engineering Work"
+          title="Things I've built."
+          actions={
+            <div
+              role="tablist"
+              aria-label="Filter projects by domain"
+              className="inline-flex flex-wrap items-center gap-2 rounded-2xl border border-white/10 bg-background/60 p-1.5 backdrop-blur-md"
+            >
+              {CATEGORIES.map((category) => {
+                const isSelected = selectedCategory === category;
+                const count =
+                  category === "All"
+                    ? PROJECTS.length
+                    : PROJECTS.filter((p) => p.category === category).length;
 
-          <div
-            role="tablist"
-            aria-label="Filter projects by domain"
-            className="inline-flex flex-wrap items-center gap-2 rounded-2xl border border-white/10 bg-background/60 p-1.5 backdrop-blur-md self-start lg:self-auto"
-          >
-            {CATEGORIES.map((category) => {
-              const isSelected = selectedCategory === category;
-              const count =
-                category === "All"
-                  ? PROJECTS.length
-                  : PROJECTS.filter((p) => p.category === category).length;
-
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => {
-                    setSelectedCategory(category);
-                    const nextList =
-                      category === "All"
-                        ? PROJECTS
-                        : PROJECTS.filter((p) => p.category === category);
-                    if (!nextList.some((p) => p.id === activeId) && nextList[0]) {
-                      setActiveId(nextList[0].id);
-                    }
-                  }}
-                  className={cn(
-                    "min-h-[44px] px-4 py-2 rounded-xl text-xs font-mono transition-all duration-200 cursor-pointer flex items-center gap-2",
-                    isSelected
-                      ? "bg-primary text-primary-foreground shadow-md shadow-primary/25"
-                      : "text-muted-foreground hover:text-foreground hover:bg-white/5",
-                  )}
-                >
-                  <span>{category}</span>
-                  <span
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => {
+                      setSelectedCategory(category);
+                      const nextList =
+                        category === "All"
+                          ? PROJECTS
+                          : PROJECTS.filter((p) => p.category === category);
+                      if (!nextList.some((p) => p.id === activeId) && nextList[0]) {
+                        setActiveId(nextList[0].id);
+                      }
+                    }}
                     className={cn(
-                      "rounded-full px-1.5 py-0.5 text-[10px]",
-                      isSelected ? "bg-white/20 text-white" : "bg-white/5 text-muted-foreground",
+                      "min-h-[44px] px-4 py-2 rounded-xl text-xs font-mono transition-all duration-200 cursor-pointer flex items-center gap-2",
+                      isSelected
+                        ? "bg-primary text-primary-foreground shadow-md shadow-primary/25"
+                        : "text-muted-foreground hover:text-foreground hover:bg-white/5",
                     )}
                   >
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </BlurFade>
+                    <span>{category}</span>
+                    <span
+                      className={cn(
+                        "rounded-full px-1.5 py-0.5 text-[10px]",
+                        isSelected ? "bg-white/20 text-white" : "bg-white/5 text-muted-foreground",
+                      )}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          }
+        />
 
         {/* Spotlight + Interactive Selector layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
