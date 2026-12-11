@@ -4,7 +4,7 @@
 
 <br/>
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=7C3AED&center=true&vCenter=true&width=600&lines=4%2B+Years+of+Enterprise+Development;ASP.NET+Core+%7C+React.js+%7C+Microservices;Building+Systems+That+Scale;Available+for+New+Opportunities+%F0%9F%9A%80)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=7C3AED&center=true&vCenter=true&width=600&lines=5+Years+of+Enterprise+Development;ASP.NET+Core+%7C+React.js+%7C+Microservices;Building+Systems+That+Scale;Available+for+New+Opportunities+%F0%9F%9A%80)](https://git.io/typing-svg)
 
 <br/>
 
@@ -46,7 +46,7 @@
 const deepakVerma = {
   role        : "Senior Software Engineer — Full Stack .NET",
   company     : "NeoSOFT",
-  experience  : "4+ Years",
+  experience  : "5 Years",
   location    : "India 🇮🇳",
   email       : "amikumardeepak@gmail.com",
   phone       : "+91 8409671140",

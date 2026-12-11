@@ -1,17 +1,11 @@
-const CAREER_START = new Date(2022, 0, 1); // January 2022
+const CONFIRMED_YEARS_OF_EXPERIENCE = 5;
 
-/** Returns whole years of experience since career start date. */
+/** Returns the profile owner's confirmed experience value. */
 export function getYearsOfExperience(): number {
-  const now = new Date();
-  const years = now.getFullYear() - CAREER_START.getFullYear();
-  const hasHadBirthday =
-    now.getMonth() > CAREER_START.getMonth() ||
-    (now.getMonth() === CAREER_START.getMonth() &&
-      now.getDate() >= CAREER_START.getDate());
-  return hasHadBirthday ? years : years - 1;
+  return CONFIRMED_YEARS_OF_EXPERIENCE;
 }
 
-/** Returns a display string like "4+" */
+/** Returns the shared experience label for profile sections. */
 export function yearsLabel(): string {
-  return `${getYearsOfExperience()}+`;
+  return String(getYearsOfExperience());
 }
