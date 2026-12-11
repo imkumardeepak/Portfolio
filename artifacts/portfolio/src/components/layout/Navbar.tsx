@@ -79,9 +79,9 @@ export function Navbar() {
           className="md:hidden overflow-hidden rounded-full border border-white/15 bg-black/20 p-1 shadow-lg shadow-black/20 backdrop-blur-md transition-transform duration-300 hover:scale-105"
         >
           <img
-            src="/about-bitmoji.png"
-            alt="Deepak Verma bitmoji"
-            className="h-10 w-10 rounded-full object-cover"
+            src="/profile-photo.jpg"
+            alt="Deepak Verma"
+            className="h-10 w-10 rounded-full object-cover object-top"
           />
         </a>
 

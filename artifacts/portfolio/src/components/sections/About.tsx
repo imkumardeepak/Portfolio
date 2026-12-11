@@ -54,9 +54,9 @@ export function About() {
                     className="relative h-[15rem] w-[15rem] overflow-hidden rounded-full border-4 border-white/70 bg-white/10 shadow-[0_24px_60px_rgba(15,23,42,0.35)] md:h-[16.5rem] md:w-[16.5rem]"
                   >
                     <img
-                      src="/about-bitmoji.png"
-                      alt="Deepak Verma bitmoji waving hello"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      src="/profile-photo.jpg"
+                      alt="Deepak Verma"
+                      className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                       width={512}
                       height={512}
                       loading="lazy"
