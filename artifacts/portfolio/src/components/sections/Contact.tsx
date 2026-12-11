@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Send, Loader2, Mail, Phone, Github, Linkedin } from "lucide-react";
+import { Meteors } from "@/components/ui/meteors";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -72,7 +73,13 @@ export function Contact() {
 
   return (
     <section id="contact" className="py-32 px-6 relative">
-      <div className="container mx-auto max-w-4xl">
+      <div className="pointer-events-none absolute inset-x-0 top-8 h-[360px] overflow-hidden" aria-hidden="true">
+        <Meteors
+          number={6}
+          className="opacity-40 [mask-image:linear-gradient(to_bottom,white_40%,transparent)]"
+        />
+      </div>
+      <div className="container mx-auto max-w-4xl relative z-10">
         <motion.div
           initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 24 }}
           whileInView={{ opacity: 1, y: 0 }}

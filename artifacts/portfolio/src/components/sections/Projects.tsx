@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ExternalLink, Github, LockKeyhole } from "lucide-react";
+import { BorderBeam } from "@/components/ui/border-beam";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -103,6 +104,7 @@ function ProjectCard({ project, index }: { project: PortfolioProject; index: num
             className="w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-700"
           />
           <div className="absolute inset-0 ring-1 ring-primary/0 group-hover:ring-primary/30 rounded-xl transition-all duration-400 z-20" />
+          {index === 0 && <BorderBeam duration={12} size={160} />}
         </div>
         {project.imageCaption && (
           <figcaption className="mt-3 text-xs text-muted-foreground">

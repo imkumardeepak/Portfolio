@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Code2, Layers, Zap } from "lucide-react";
 import { yearsLabel } from "@/lib/experience";
+import { Particles } from "@/components/ui/particles";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -42,11 +43,12 @@ export function About() {
                 transition={{ duration: 0.4, ease: "easeOut" }}
                 className="relative z-10 flex items-center justify-center overflow-hidden rounded-[2rem] border border-white/10 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.18),_rgba(255,255,255,0.02)_45%),linear-gradient(160deg,_rgba(14,165,233,0.16),_rgba(249,115,22,0.12)_55%,_rgba(15,23,42,0.92))] px-6 py-10 shadow-2xl shadow-primary/10"
               >
+                <Particles quantity={60} size={0.9} className="absolute inset-0 z-0 opacity-85" />
                 <div className="absolute -left-10 top-6 h-24 w-24 rounded-full bg-sky-400/20 blur-2xl transition-transform duration-700 group-hover:scale-110" />
                 <div className="absolute -right-6 bottom-10 h-28 w-28 rounded-full bg-orange-400/20 blur-2xl transition-transform duration-700 group-hover:scale-110" />
                 <div className="absolute h-44 w-44 rounded-full bg-slate-950/25 blur-3xl" />
 
-                <div className="relative mx-auto flex items-center justify-center">
+                <div className="relative z-10 mx-auto flex items-center justify-center">
                   <div className="absolute h-[20rem] w-[20rem] rounded-full border border-white/10" />
                   <div className="absolute h-[18rem] w-[18rem] rounded-full border border-primary/20" />
 

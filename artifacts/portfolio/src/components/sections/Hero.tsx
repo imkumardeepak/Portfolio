@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Github, Linkedin, Mail, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { HeroGlobe } from "./HeroGlobe";
+import { Globe } from "@/components/ui/globe";
 import { yearsLabel } from "@/lib/experience";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -37,9 +37,9 @@ export function Hero() {
       id="hero"
       className="relative min-h-screen flex items-center justify-center pt-20 pb-12 px-6 overflow-hidden"
     >
-      {/* 3D Globe canvas */}
+      {/* Magic UI WebGL globe */}
       <div className="absolute inset-0 z-0">
-        <HeroGlobe />
+        <Globe className="absolute left-1/2 top-[40%] w-[min(115vw,600px)] -translate-x-1/2 -translate-y-1/2 opacity-20 md:left-[80%] md:top-1/2 md:w-[min(52vw,680px)] md:opacity-35 lg:left-[78%] lg:opacity-90" />
       </div>
 
       {/* Vignette */}
@@ -58,8 +58,8 @@ export function Hero() {
       />
 
       {/* Content */}
-      <div className="container mx-auto max-w-5xl relative z-10">
-        <div className="flex flex-col items-start gap-8 max-w-2xl">
+      <div className="container mx-auto max-w-5xl relative z-10 pointer-events-none">
+        <div className="flex flex-col items-start gap-8 max-w-2xl pointer-events-auto">
 
           {/* Status badge */}
           <motion.div {...fadeUp(0.1)} className="flex items-center gap-3">

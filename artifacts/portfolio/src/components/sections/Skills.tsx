@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Monitor, Server, Database, Wrench } from "lucide-react";
 import { yearsLabel } from "@/lib/experience";
+import { MagicCard } from "@/components/ui/magic-card";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -8,7 +9,6 @@ const SKILL_GROUPS = [
   {
     icon: Server,
     title: "Backend & .NET",
-    color: "from-violet-500/15 to-transparent",
     skills: [
       "C# / .NET 8",
       "ASP.NET Core",
@@ -29,7 +29,6 @@ const SKILL_GROUPS = [
   {
     icon: Monitor,
     title: "Frontend",
-    color: "from-blue-500/15 to-transparent",
     skills: [
       "React 18",
       "Next.js",
@@ -49,7 +48,6 @@ const SKILL_GROUPS = [
   {
     icon: Database,
     title: "Database",
-    color: "from-teal-500/15 to-transparent",
     skills: [
       "SQL Server",
       "PostgreSQL",
@@ -64,7 +62,6 @@ const SKILL_GROUPS = [
   {
     icon: Wrench,
     title: "Cloud & DevOps",
-    color: "from-emerald-500/15 to-transparent",
     skills: [
       "Azure App Services",
       "Azure DevOps",
@@ -83,7 +80,6 @@ const SKILL_GROUPS = [
   {
     icon: Wrench,
     title: "Automation & Security",
-    color: "from-amber-500/15 to-transparent",
     skills: [
       "JWT Authentication",
       "OAuth 2.0",
@@ -131,32 +127,33 @@ export function Skills() {
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.6, delay: gi * 0.08, ease: EASE }}
               whileHover={shouldReduceMotion ? {} : { y: -6, transition: { duration: 0.25 } }}
-              className="glass-panel p-6 rounded-2xl relative overflow-hidden group cursor-default border border-white/5 hover:border-primary/20 transition-colors duration-300"
+              className="group h-full cursor-default"
             >
-              <div className={`absolute inset-0 bg-gradient-to-b ${group.color} opacity-0 group-hover:opacity-100 transition-opacity duration-400`} />
+              <MagicCard className="h-full" contentClassName="p-6">
 
-              <div className="relative flex items-center gap-3 mb-5 pb-4 border-b border-border">
-                <div className="p-2 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors duration-300">
-                  <group.icon className="w-4 h-4 text-primary" />
+                <div className="relative flex items-center gap-3 mb-5 pb-4 border-b border-border">
+                  <div className="p-2 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors duration-300">
+                    <group.icon className="w-4 h-4 text-primary" />
+                  </div>
+                  <h3 className="text-sm font-bold">{group.title}</h3>
                 </div>
-                <h3 className="text-sm font-bold">{group.title}</h3>
-              </div>
 
-              <ul className="relative space-y-2">
-                {group.skills.map((skill, si) => (
-                  <motion.li
-                    key={skill}
-                    initial={{ opacity: 0, x: shouldReduceMotion ? 0 : -12 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.35, delay: gi * 0.08 + si * 0.045 }}
-                    className="flex items-center gap-2.5 text-sm text-muted-foreground group-hover:text-foreground/80 transition-colors duration-200"
-                  >
-                    <div className="w-1 h-1 rounded-full bg-primary/50 flex-shrink-0 group-hover:bg-primary transition-colors duration-300" />
-                    {skill}
-                  </motion.li>
-                ))}
-              </ul>
+                <ul className="relative space-y-2">
+                  {group.skills.map((skill, si) => (
+                    <motion.li
+                      key={skill}
+                      initial={{ opacity: 0, x: shouldReduceMotion ? 0 : -12 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.35, delay: gi * 0.08 + si * 0.045 }}
+                      className="flex items-center gap-2.5 text-sm text-muted-foreground group-hover:text-foreground/80 transition-colors duration-200"
+                    >
+                      <div className="w-1 h-1 rounded-full bg-primary/50 flex-shrink-0 group-hover:bg-primary transition-colors duration-300" />
+                      {skill}
+                    </motion.li>
+                  ))}
+                </ul>
+              </MagicCard>
             </motion.div>
           ))}
         </div>

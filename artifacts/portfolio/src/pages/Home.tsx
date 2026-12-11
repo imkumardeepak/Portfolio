@@ -8,6 +8,7 @@ import { Skills } from "@/components/sections/Skills";
 import { Education } from "@/components/sections/Education";
 import { Contact } from "@/components/sections/Contact";
 import { motion, useScroll, useSpring } from "framer-motion";
+import { DotPattern } from "@/components/ui/dot-pattern";
 
 export default function Home() {
   const { scrollYProgress } = useScroll();
@@ -25,12 +26,11 @@ export default function Home() {
         <div className="absolute top-[45%] -right-[15%] w-[45%] h-[45%] rounded-full bg-violet-600/6 blur-[140px]" />
         <div className="absolute -bottom-[20%] left-[15%] w-[65%] h-[65%] rounded-full bg-primary/4 blur-[160px]" />
         {/* Subtle dot grid */}
-        <div
-          className="absolute inset-0 opacity-[0.025]"
-          style={{
-            backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.6) 1px, transparent 1px)",
-            backgroundSize: "32px 32px",
-          }}
+        <DotPattern
+          width={32}
+          height={32}
+          cr={0.8}
+          className="text-primary/15 [mask-image:radial-gradient(ellipse_at_center,white,transparent_80%)]"
         />
       </div>
 

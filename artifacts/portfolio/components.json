@@ -10,6 +10,9 @@
       "cssVariables": true,
       "prefix": ""
     },
+    "registries": {
+      "@magicui": "https://magicui.design/r/{name}.json"
+    },
     "aliases": {
       "components": "@/components",
       "utils": "@/lib/utils",

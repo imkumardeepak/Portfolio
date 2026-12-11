@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { TrendingUp, Users, Zap } from "lucide-react";
+import { MagicCard } from "@/components/ui/magic-card";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -89,34 +90,36 @@ export function Experience() {
                   {/* Card */}
                   <motion.div
                     whileHover={shouldReduceMotion ? {} : { y: -3, transition: { duration: 0.2 } }}
-                    className="glass-panel p-6 md:p-8 rounded-2xl border border-white/5 hover:border-primary/20 transition-colors duration-300 shadow-lg hover:shadow-primary/10"
+                    className="h-full rounded-2xl"
                   >
-                    <h3 className="text-lg font-bold text-foreground mb-0.5">{exp.role}</h3>
-                    <div className="text-primary font-medium text-sm mb-4">{exp.company}</div>
-                    <p className="text-muted-foreground text-sm mb-5 leading-relaxed">{exp.description}</p>
+                    <MagicCard className="h-full" contentClassName="p-6 md:p-8">
+                      <h3 className="text-lg font-bold text-foreground mb-0.5">{exp.role}</h3>
+                      <div className="text-primary font-medium text-sm mb-4">{exp.company}</div>
+                      <p className="text-muted-foreground text-sm mb-5 leading-relaxed">{exp.description}</p>
 
-                    {/* Achievement highlights */}
-                    {exp.achievements.length > 0 && (
-                      <div className="flex flex-wrap gap-3 mb-5">
-                        {exp.achievements.map(({ icon: Icon, text }) => (
-                          <div key={text} className="flex items-center gap-1.5 text-xs text-emerald-400/90 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
-                            <Icon className="w-3 h-3" />
-                            {text}
-                          </div>
+                      {/* Achievement highlights */}
+                      {exp.achievements.length > 0 && (
+                        <div className="flex flex-wrap gap-3 mb-5">
+                          {exp.achievements.map(({ icon: Icon, text }) => (
+                            <div key={text} className="flex items-center gap-1.5 text-xs text-emerald-400/90 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
+                              <Icon className="w-3 h-3" />
+                              {text}
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
+                      <div className="flex flex-wrap gap-2">
+                        {exp.tech.map((t) => (
+                          <span
+                            key={t}
+                            className="px-2.5 py-0.5 text-xs font-mono rounded-full bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 transition-colors duration-200"
+                          >
+                            {t}
+                          </span>
                         ))}
                       </div>
-                    )}
-
-                    <div className="flex flex-wrap gap-2">
-                      {exp.tech.map((t) => (
-                        <span
-                          key={t}
-                          className="px-2.5 py-0.5 text-xs font-mono rounded-full bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 transition-colors duration-200"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
+                    </MagicCard>
                   </motion.div>
                 </div>
               </motion.div>
