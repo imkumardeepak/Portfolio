@@ -1,10 +1,72 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Monitor, Server, Database, Wrench } from "lucide-react";
+import { FaAws, FaDatabase, FaMicrosoft } from "react-icons/fa6";
+import {
+  SiAngular,
+  SiApachekafka,
+  SiDocker,
+  SiDotnet,
+  SiGithubactions,
+  SiGraphql,
+  SiJavascript,
+  SiJenkins,
+  SiKubernetes,
+  SiMongodb,
+  SiNextdotjs,
+  SiPostgresql,
+  SiReact,
+  SiReacthookform,
+  SiRedux,
+  SiSharp,
+  SiTailwindcss,
+  SiTypescript,
+} from "react-icons/si";
 import { yearsLabel } from "@/lib/experience";
 import { SectionHeader } from "@/components/layout/SectionHeader";
+import { BorderBeam } from "@/components/ui/border-beam";
+import { IconCloud } from "@/components/ui/icon-cloud";
 import { MagicCard } from "@/components/ui/magic-card";
 import { Marquee } from "@/components/ui/marquee";
 import { cn } from "@/lib/utils";
+
+const TECH_CLOUD_ICONS = [
+  <SiDotnet key="dotnet" size={64} color="#a78bfa" />,
+  <SiSharp key="csharp" size={64} color="#c4b5fd" />,
+  <SiReact key="react" size={64} color="#38bdf8" />,
+  <SiTypescript key="ts" size={64} color="#60a5fa" />,
+  <SiJavascript key="js" size={64} color="#facc15" />,
+  <SiNextdotjs key="next" size={64} color="#f8fafc" />,
+  <SiAngular key="angular" size={64} color="#f87171" />,
+  <SiRedux key="redux" size={64} color="#a78bfa" />,
+  <SiTailwindcss key="tw" size={64} color="#2dd4bf" />,
+  <SiReacthookform key="rhf" size={64} color="#f472b6" />,
+  <SiPostgresql key="pg" size={64} color="#60a5fa" />,
+  <SiMongodb key="mongo" size={64} color="#34d399" />,
+  <FaDatabase key="sql" size={58} color="#c4b5fd" />,
+  <SiApachekafka key="kafka" size={64} color="#e2e8f0" />,
+  <SiGraphql key="graphql" size={64} color="#f472b6" />,
+  <SiDocker key="docker" size={64} color="#38bdf8" />,
+  <SiKubernetes key="k8s" size={64} color="#60a5fa" />,
+  <SiJenkins key="jenkins" size={64} color="#fb7185" />,
+  <SiGithubactions key="gha" size={64} color="#38bdf8" />,
+  <FaAws key="aws" size={60} color="#fbbf24" />,
+  <FaMicrosoft key="azure" size={58} color="#38bdf8" />,
+];
+
+const CORE_MARQUEE_SECONDARY = [
+  "JWT / RBAC",
+  "Entity Framework Core",
+  "Dapper",
+  "Minimal APIs",
+  "GraphQL",
+  "Redux Toolkit",
+  "Material UI",
+  "Azure DevOps",
+  "Kubernetes",
+  "TCP/IP & RS-232",
+  "Vision Scanners",
+  "Weighbridge Systems",
+];
 
 const CORE_MARQUEE = [
   ".NET 8",
@@ -128,19 +190,71 @@ export function Skills() {
           description={`A comprehensive stack built over ${yearsLabel()} years of enterprise development — from .NET microservices to modern frontend frameworks.`}
         />
 
-        <Marquee
-          pauseOnHover
-          className="mb-10 [--duration:34s] [--gap:0.75rem] [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]"
-        >
-          {CORE_MARQUEE.map((tech) => (
-            <span
-              key={tech}
-              className="px-3.5 py-1.5 text-xs font-mono rounded-full border border-primary/25 bg-primary/10 text-primary/90 whitespace-nowrap"
-            >
-              {tech}
-            </span>
-          ))}
-        </Marquee>
+        {/* Interactive Icon Cloud + Marquee Spotlight */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-10">
+          <MagicCard
+            className="lg:col-span-5 relative border-white/10"
+            contentClassName="p-5 sm:p-6 flex flex-col items-center justify-center h-full"
+          >
+            <BorderBeam duration={14} size={150} />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-10 rounded-full bg-primary/10 blur-3xl"
+            />
+            <IconCloud icons={TECH_CLOUD_ICONS} className="w-full max-w-[340px]" />
+            <p className="mt-2 text-[11px] font-mono text-muted-foreground text-center">
+              Drag to spin · Click an icon to focus
+            </p>
+          </MagicCard>
+
+          <MagicCard
+            className="lg:col-span-7 border-white/8"
+            contentClassName="p-6 sm:p-8 flex flex-col justify-between gap-6 h-full"
+          >
+            <div className="space-y-3">
+              <p className="text-xs font-mono uppercase tracking-widest text-primary">
+                Interactive Stack Sphere
+              </p>
+              <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+                From .NET 8 microservices &amp; Kafka streams to React interfaces and industrial hardware.
+              </h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Built across BFSI insurance platforms, SAP-integrated FMCG operations, and real-time factory automation—combining secure API design, relational databases, and cloud CI/CD delivery.
+              </p>
+            </div>
+
+            <div className="space-y-3 overflow-hidden">
+              <Marquee
+                pauseOnHover
+                className="p-1 [--duration:32s] [--gap:0.65rem] [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]"
+              >
+                {CORE_MARQUEE.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-3 py-1.5 text-xs font-mono rounded-full border border-primary/25 bg-primary/10 text-primary/90 whitespace-nowrap"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </Marquee>
+
+              <Marquee
+                reverse
+                pauseOnHover
+                className="p-1 [--duration:36s] [--gap:0.65rem] [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]"
+              >
+                {CORE_MARQUEE_SECONDARY.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-3 py-1.5 text-xs font-mono rounded-full border border-white/10 bg-white/[0.04] text-muted-foreground whitespace-nowrap"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </Marquee>
+            </div>
+          </MagicCard>
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-5">
           {SKILL_GROUPS.map((group, gi) => {
