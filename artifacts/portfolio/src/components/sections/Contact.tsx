@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { SectionHeader } from "@/components/layout/SectionHeader";
 import { BorderBeam } from "@/components/ui/border-beam";
+import { Confetti, type ConfettiRef } from "@/components/ui/confetti";
 import { Input } from "@/components/ui/input";
 import { MagicCard } from "@/components/ui/magic-card";
 import { Meteors } from "@/components/ui/meteors";
@@ -26,6 +27,8 @@ export function Contact() {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+  const confettiRef = useRef<ConfettiRef>(null);
+  const submitBtnRef = useRef<HTMLButtonElement | HTMLAnchorElement>(null);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -62,6 +65,20 @@ export function Contact() {
         title: "Message sent!",
         description: "Thanks for reaching out. Deepak will get back to you soon.",
       });
+      const btnRect = submitBtnRef.current?.getBoundingClientRect();
+      const origin = btnRect
+        ? {
+            x: (btnRect.left + btnRect.width / 2) / window.innerWidth,
+            y: (btnRect.top + btnRect.height / 2) / window.innerHeight,
+          }
+        : { x: 0.5, y: 0.7 };
+      void confettiRef.current?.fire({
+        particleCount: 85,
+        spread: 75,
+        startVelocity: 40,
+        origin,
+        colors: ["#a78bfa", "#2dd4bf", "#34d399", "#c4b5fd", "#f472b6"],
+      });
       form.reset();
     } catch {
       toast({
@@ -76,6 +93,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="py-24 md:py-28 px-6 relative">
+      <Confetti ref={confettiRef} manualstart className="fixed inset-0 z-50 size-full" />
       <div className="pointer-events-none absolute inset-x-0 top-8 h-[360px] overflow-hidden" aria-hidden="true">
         <Meteors
           number={6}
@@ -184,6 +202,7 @@ export function Contact() {
                 </div>
 
                 <ShimmerButton
+                  ref={submitBtnRef}
                   type="submit"
                   disabled={isSubmitting}
                   borderRadius="0.75rem"
