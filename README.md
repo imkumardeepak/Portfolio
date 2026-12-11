@@ -8,7 +8,7 @@
 
 <br/>
 
-[![Portfolio](https://img.shields.io/badge/🌐%20Portfolio-Live%20Site-7c3aed?style=for-the-badge)](https://your-portfolio.vercel.app)
+[![Portfolio](https://img.shields.io/badge/🌐%20Portfolio-Live%20Site-7c3aed?style=for-the-badge)](https://amikumardeepak.vercel.app)
 &nbsp;
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/amikumardeepak/)
 &nbsp;
@@ -44,19 +44,19 @@
 
 ```ts
 const deepakVerma = {
-  role        : "Full Stack Developer & .NET Engineer",
-  company     : "Aarkay Techno Consultants",
+  role        : "Senior Software Engineer — Full Stack .NET",
+  company     : "NeoSOFT",
   experience  : "4+ Years",
   location    : "India 🇮🇳",
   email       : "amikumardeepak@gmail.com",
   phone       : "+91 8409671140",
 
   highlights  : [
-    "🚀 30% API performance improvement via query optimization & caching",
-    "📦 1,000+ daily transactions handled in production systems",
-    "🏗️  Architect of scalable ASP.NET Core microservices",
-    "🎓 Mentor for junior developers — clean code evangelist",
-    "💡 Available for new opportunities",
+    "Insurance / BFSI: health and group health distribution",
+    "Versioned .NET 8 REST APIs across 60+ controllers",
+    "Configuration-driven React and TypeScript journeys",
+    "10+ downstream service integrations in a 15-member team",
+    "Kafka, JWT/OAuth, Jenkins, Docker, and AWS delivery",
   ],
 
   currentlyLearning : ["Cloud-Native Architecture", "System Design", "DevOps"],
@@ -127,6 +127,8 @@ const deepakVerma = {
 ### ☁️ DevOps & Tools
 
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white)
+![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=for-the-badge&logo=jenkins&logoColor=white)
 ![Azure](https://img.shields.io/badge/Azure-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
@@ -141,13 +143,25 @@ const deepakVerma = {
 
 ## 💼 Work Experience
 
+### Senior Software Engineer — Full Stack · NeoSOFT
+**August 2026–present**
+
+- Build Statim Agency Portal for health and group health insurance distribution in a 15-member Agile/Scrum team.
+- Develop React 18 and TypeScript interfaces with Redux Toolkit, Material UI, React Hook Form, and a configuration-driven form engine.
+- Develop versioned .NET 8 APIs across 60+ controllers with Entity Framework Core and SQL Server.
+- Integrate 10+ downstream services with configurable field mapping and OAuth 2.0; implement Kafka retries, dead-letter topics, and idempotent consumers.
+- Secure APIs with JWT, OAuth 2.0/OpenID Connect, and role-based authorization.
+- Deliver with Jenkins, Docker, and AWS ECS, ECR, S3, CloudFront, and RDS.
+
+The client identity, production interface, source code, and private URLs are not published.
+
 <table>
 <tr>
 <td width="50px" align="center">🏢</td>
 <td>
 
 ### Full Stack Developer &nbsp;·&nbsp; Aarkay Techno Consultants
-![Duration](https://img.shields.io/badge/Jul%202022%20–%20Present-7c3aed?style=flat-square)
+![Duration](https://img.shields.io/badge/Jul%202022%20–%20Jul%202026-7c3aed?style=flat-square)
 ![Type](https://img.shields.io/badge/Full--Time-22c55e?style=flat-square)
 
 - 🚀 Designed and delivered enterprise apps handling **1,000+ daily business transactions**
@@ -181,6 +195,18 @@ const deepakVerma = {
 ---
 
 ## 🚀 Featured Projects
+
+### Statim Agency Portal — Insurance / BFSI
+**August 2026–present · NeoSOFT · Confidential insurance client**
+
+Health and group health insurance workflows covering quotes, proposals, KYC,
+medical underwriting, payments and UPI AutoPay, policy servicing, renewals,
+claims, and commissions. Built with .NET 8, React 18, TypeScript, SQL Server,
+Kafka, OAuth/JWT, Jenkins, Docker, and AWS.
+
+![Original concept illustration of Statim insurance distribution workflows](artifacts/portfolio/public/project-statim-agency.svg)
+
+*Original portfolio concept artwork, not a client screenshot. No client data is shown.*
 
 <table>
 <tr>
@@ -290,20 +316,24 @@ Centralized print management platform unifying thermal, label, and document prin
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/imkumardeepak/portfolio.git
+git clone https://github.com/imkumardeepak/Portfolio-Builder.git
 
-# 2. Install dependencies (from the portfolio subdirectory)
-cd portfolio/artifacts/portfolio
-npm install
+# 2. Install locked workspace dependencies using the pinned pnpm version
+cd Portfolio-Builder
+corepack pnpm install --frozen-lockfile --ignore-scripts
 
 # 3. Start the development server
-npm run dev
+corepack pnpm --filter @workspace/portfolio run dev
 # → http://localhost:3000
+
+# 4. Validate the portfolio
+corepack pnpm --filter @workspace/portfolio run typecheck
+corepack pnpm --filter @workspace/portfolio run build
 ```
 
 ### 🚀 Deploy to Vercel
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/imkumardeepak/portfolio)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/imkumardeepak/Portfolio-Builder)
 
 > The `vercel.json` at the repository root auto-configures the build — just connect and deploy.
 
@@ -329,7 +359,7 @@ npm run dev
 | 📱 **Phone** | [+91 8409671140](tel:+918409671140) |
 | 💼 **LinkedIn** | [linkedin.com/in/amikumardeepak](https://www.linkedin.com/in/amikumardeepak/) |
 | 🐙 **GitHub** | [github.com/imkumardeepak](https://github.com/imkumardeepak) |
-| 🌐 **Portfolio** | [your-portfolio.vercel.app](https://your-portfolio.vercel.app) |
+| 🌐 **Portfolio** | [amikumardeepak.vercel.app](https://amikumardeepak.vercel.app) |
 
 <br/>
 

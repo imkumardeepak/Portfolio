@@ -5,11 +5,24 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const EXPERIENCES = [
   {
+    role: "Senior Software Engineer — Full Stack",
+    company: "NeoSOFT",
+    date: "Aug 2026 - Present",
+    description:
+      "Full Stack Developer on Statim Agency Portal, a health and group health insurance distribution platform, in a 15-member Agile/Scrum team. Build React 18 and TypeScript interfaces with Redux Toolkit, Material UI, and React Hook Form; develop versioned .NET 8 APIs with Entity Framework Core and SQL Server. Built configuration-driven forms and integration middleware; implemented Kafka retries, dead-letter topics, and idempotent consumers. Secure APIs with JWT, OAuth 2.0/OpenID Connect, and role-based authorization. Set up Jenkins CI/CD with Docker and AWS ECS, ECR, S3, CloudFront, and RDS; improve performance through caching, parallel calls, lazy loading, and asynchronous processing.",
+    tech: [".NET 8", "C#", "ASP.NET Core Web API", "React 18", "TypeScript", "Redux Toolkit", "SQL Server", "Kafka", "OAuth 2.0", "Jenkins", "Docker", "AWS"],
+    achievements: [
+      { icon: Zap, text: "Configuration-driven form engine" },
+      { icon: TrendingUp, text: "60+ API controllers / 10+ integrations" },
+      { icon: Users, text: "15-member delivery team" },
+    ],
+  },
+  {
     role: "Full Stack .NET Developer",
     company: "Aarkay Techno Consultants Pvt Ltd",
-    date: "Jul 2022 - Present",
+    date: "Jul 2022 - Jul 2026",
     description:
-      "Develop enterprise applications for manufacturing, logistics, and FMCG clients using ASP.NET Core, React.js, SQL Server, and PostgreSQL. Designed secure REST APIs with JWT, OAuth 2.0, and RBAC; improved performance by 30% through query optimization, caching, and backend refactoring; and built TCP/IP and RS-232 integrations for RFID, vision scanners, industrial printers, and weighbridge systems.",
+      "Developed enterprise applications for manufacturing, logistics, and FMCG clients using ASP.NET Core, React.js, SQL Server, and PostgreSQL. Designed secure REST APIs with JWT, OAuth 2.0, and RBAC; improved performance by 30% through query optimization, caching, and backend refactoring; and built TCP/IP and RS-232 integrations for RFID, vision scanners, industrial printers, and weighbridge systems.",
     tech: ["ASP.NET Core", "React.js", "SQL Server", "PostgreSQL", "EF Core", "Dapper", "SignalR", "Azure DevOps", "Docker", "JWT", "OAuth 2.0"],
     achievements: [
       { icon: Zap, text: "30% API performance improvement" },
@@ -54,7 +67,7 @@ export function Experience() {
           <div className="space-y-10">
             {EXPERIENCES.map((exp, index) => (
               <motion.div
-                key={index}
+                key={`${exp.company}-${exp.date}`}
                 initial={{ opacity: 0, x: shouldReduceMotion ? 0 : -24 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-80px" }}

@@ -14,12 +14,12 @@ const SOCIAL_LINKS = [
 ];
 
 const TECH_BADGES = [
-  "ASP.NET Core",
-  "React.js",
+  ".NET 8 / ASP.NET Core",
+  "React / TypeScript",
   "C#",
   "SQL Server",
-  "Azure DevOps",
-  "Industrial Automation",
+  "Apache Kafka",
+  "AWS / Jenkins",
   "REST APIs",
 ];
 
@@ -97,9 +97,9 @@ export function Hero() {
             {...fadeUp(0.38)}
             className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed"
           >
-            {yearsLabel()} years building enterprise-grade applications with the .NET ecosystem.
-            Specialized in high-performance APIs, microservices, and full-stack solutions
-            that scale — from SQL Server databases to React frontends.
+            Senior Software Engineer at NeoSOFT, with {yearsLabel()} years across
+            enterprise development. I build insurance platforms and industrial
+            applications with .NET, React, secure APIs, and event-driven integrations.
           </motion.p>
 
           {/* Tech badges */}

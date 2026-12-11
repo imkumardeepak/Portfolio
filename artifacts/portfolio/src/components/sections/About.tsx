@@ -1,20 +1,20 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Code2, Layers, Zap } from "lucide-react";
-import { yearsLabel, getYearsOfExperience } from "@/lib/experience";
+import { yearsLabel } from "@/lib/experience";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const HIGHLIGHTS = [
   { icon: Code2, label: `${yearsLabel()} Years`, desc: "Enterprise .NET development" },
   { icon: Layers, label: "Full Stack", desc: "ASP.NET Core to React frontends" },
-  { icon: Zap, label: "Performance", desc: "30% API speed improvement" },
+  { icon: Zap, label: "Insurance / BFSI", desc: "End-to-end insurance journeys" },
 ];
 
 const STATS = [
   { value: yearsLabel(), label: "Years Experience" },
-  { value: "1K+", label: "Daily Transactions" },
-  { value: "30%", label: "API Performance Gain" },
-  { value: "40%", label: "Manual Effort Reduced" },
+  { value: "60+", label: "Statim API Controllers" },
+  { value: "10+", label: "Downstream Integrations" },
+  { value: "15", label: "Statim Team Members" },
 ];
 
 export function About() {
@@ -59,6 +59,10 @@ export function About() {
                       src="/about-bitmoji.png"
                       alt="Deepak Verma bitmoji waving hello"
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      width={512}
+                      height={512}
+                      loading="lazy"
+                      decoding="async"
                     />
                   </motion.div>
                 </div>
@@ -93,13 +97,32 @@ export function About() {
 
             <motion.div {...inView(0.18)} className="space-y-5 text-base md:text-lg text-muted-foreground">
               <p>
-                Hi! I'm <span className="text-foreground font-medium">Deepak Verma</span>, a Full Stack Developer with {getYearsOfExperience()}+ years of professional experience building enterprise-grade applications on the Microsoft technology stack.
+                I'm <span className="text-foreground font-medium">Deepak Verma</span>,
+                a Senior Software Engineer at{" "}
+                <span className="text-foreground font-medium">NeoSOFT</span>.
+                I work across .NET backend services, React frontends, integrations,
+                and cloud delivery.
               </p>
               <p>
-                At <span className="text-foreground font-medium">Aarkay Techno Consultants</span>, I've delivered systems for manufacturing, FMCG, logistics, and industrial clients including <span className="text-foreground font-medium">Hindalco</span> and <span className="text-foreground font-medium">Haldiram's</span>. My work spans secure REST APIs, RFID workflows, vision scanners, industrial printers, and weighbridge automation.
+                My current work on{" "}
+                <span className="text-foreground font-medium">Statim Agency Portal</span>{" "}
+                supports health and group health insurance distribution, from
+                quotes and KYC to payments, renewals, and claims. In a 15-member
+                team, I build configurable journeys, versioned APIs, and reliable
+                downstream integrations. Client details remain confidential.
               </p>
               <p>
-                I specialize in ASP.NET Core, React.js, SQL Server, PostgreSQL, JWT/OAuth security, CI/CD, TCP/IP and RS-232 device communication, and clean architecture. I also mentor junior developers and help teams improve API design, Git workflows, and Agile delivery practices.
+                Previously, at{" "}
+                <span className="text-foreground font-medium">Aarkay Techno Consultants</span>,
+                I delivered manufacturing, FMCG, and logistics systems for clients
+                including Hindalco and Haldiram's. That work spans SAP and RFID
+                integrations, vision scanners, industrial printers, and weighbridge
+                automation.
+              </p>
+              <p>
+                My core stack includes C#, .NET 8, ASP.NET Core Web API, React,
+                TypeScript, SQL Server, and PostgreSQL, with Kafka, JWT/OAuth
+                security, Jenkins, Docker, and AWS for integration and delivery.
               </p>
             </motion.div>
 

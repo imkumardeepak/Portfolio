@@ -25,6 +25,7 @@ const NAV_ITEMS = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -117,7 +118,7 @@ export function Navbar() {
           })}
         </nav>
 
-        <Sheet>
+        <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetTrigger asChild>
             <Button
               variant="outline"
@@ -150,7 +151,10 @@ export function Navbar() {
                   <SheetClose asChild key={item.label}>
                     <a
                       href={item.href}
-                      onClick={(e) => handleClick(e, item.href)}
+                      onClick={(e) => {
+                        handleClick(e, item.href);
+                        setMenuOpen(false);
+                      }}
                       className={cn(
                         "rounded-2xl border px-4 py-4 text-base font-medium transition-all duration-300",
                         isActive
