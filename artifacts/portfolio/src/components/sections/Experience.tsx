@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { TrendingUp, Users, Zap } from "lucide-react";
+import { BlurFade } from "@/components/ui/blur-fade";
 import { MagicCard } from "@/components/ui/magic-card";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -48,18 +49,12 @@ export function Experience() {
   return (
     <section id="experience" className="py-28 px-6 relative">
       <div className="container mx-auto max-w-4xl">
-        <motion.div
-          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6, ease: EASE }}
-          className="mb-16"
-        >
+        <BlurFade className="mb-16">
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-2">
             Where I've been.
           </h2>
           <div className="w-20 h-1 bg-secondary rounded-full" />
-        </motion.div>
+        </BlurFade>
 
         <div className="relative">
           {/* Timeline line */}

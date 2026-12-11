@@ -1,10 +1,11 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Github, Linkedin, Mail, Phone } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { AnimatedShinyText } from "@/components/ui/animated-shiny-text";
+import { AuroraText } from "@/components/ui/aurora-text";
+import { BlurFade } from "@/components/ui/blur-fade";
 import { Globe } from "@/components/ui/globe";
+import { ShimmerButton } from "@/components/ui/shimmer-button";
 import { yearsLabel } from "@/lib/experience";
-
-const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const SOCIAL_LINKS = [
   { href: "https://github.com/imkumardeepak", icon: Github, label: "GitHub" },
@@ -25,12 +26,6 @@ const TECH_BADGES = [
 
 export function Hero() {
   const shouldReduceMotion = useReducedMotion();
-
-  const fadeUp = (delay: number) => ({
-    initial: { opacity: 0, y: shouldReduceMotion ? 0 : 24 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.6, delay, ease: EASE },
-  });
 
   return (
     <section
@@ -62,48 +57,50 @@ export function Hero() {
         <div className="flex flex-col items-start gap-8 max-w-2xl pointer-events-auto">
 
           {/* Status badge */}
-          <motion.div {...fadeUp(0.1)} className="flex items-center gap-3">
+          <BlurFade inView={false} delay={0.08} className="flex items-center gap-3">
             <div className="relative flex items-center gap-2">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
               </span>
-              <span className="text-emerald-400 font-mono text-sm tracking-widest uppercase">
+              <AnimatedShinyText className="mx-0 max-w-none text-emerald-400/90 via-white/95 font-mono text-sm tracking-widest uppercase">
                 Open to relocation across India
-              </span>
+              </AnimatedShinyText>
             </div>
-          </motion.div>
+          </BlurFade>
 
           {/* Name */}
           <div className="space-y-3">
-            <motion.h1
-              {...fadeUp(0.18)}
-              className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter"
-            >
-              Deepak Verma
-            </motion.h1>
+            <BlurFade inView={false} delay={0.16}>
+              <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter">
+                Deepak Verma
+              </h1>
+            </BlurFade>
 
-            <motion.h2
-              {...fadeUp(0.28)}
-              className="text-xl md:text-3xl font-medium text-muted-foreground max-w-xl"
-            >
-              Senior Full Stack{" "}
-              <span className="text-foreground font-semibold">.NET Developer</span>
-            </motion.h2>
+            <BlurFade inView={false} delay={0.24}>
+              <h2 className="text-xl md:text-3xl font-medium text-muted-foreground max-w-xl">
+                Senior Full Stack{" "}
+                <AuroraText
+                  colors={["#a78bfa", "#c4b5fd", "#2dd4bf", "#8c5aff"]}
+                  className="font-semibold"
+                >
+                  .NET Developer
+                </AuroraText>
+              </h2>
+            </BlurFade>
           </div>
 
           {/* Bio */}
-          <motion.p
-            {...fadeUp(0.38)}
-            className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed"
-          >
-            Senior Software Engineer at NeoSOFT, with {yearsLabel()} years across
-            enterprise development. I build insurance platforms and industrial
-            applications with .NET, React, secure APIs, and event-driven integrations.
-          </motion.p>
+          <BlurFade inView={false} delay={0.32}>
+            <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed">
+              Senior Software Engineer at NeoSOFT, with {yearsLabel()} years across
+              enterprise development. I build insurance platforms and industrial
+              applications with .NET, React, secure APIs, and event-driven integrations.
+            </p>
+          </BlurFade>
 
           {/* Tech badges */}
-          <motion.div {...fadeUp(0.46)} className="flex flex-wrap gap-2">
+          <BlurFade inView={false} delay={0.4} className="flex flex-wrap gap-2">
             {TECH_BADGES.map((badge) => (
               <span
                 key={badge}
@@ -112,23 +109,21 @@ export function Hero() {
                 {badge}
               </span>
             ))}
-          </motion.div>
+          </BlurFade>
 
           {/* CTA + Social */}
-          <motion.div
-            {...fadeUp(0.54)}
+          <BlurFade
+            inView={false}
+            delay={0.48}
             className="flex flex-col sm:flex-row items-start sm:items-center gap-6 mt-2"
           >
-            <Button
-              size="lg"
-              className="rounded-full px-8 gap-2 group w-full sm:w-auto shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-shadow duration-300"
-              asChild
+            <ShimmerButton
+              href="#projects"
+              className="px-8 py-3 text-sm font-medium w-full sm:w-auto shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-shadow duration-300"
             >
-              <a href="#projects">
-                View my work
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-              </a>
-            </Button>
+              View my work
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+            </ShimmerButton>
 
             <div className="flex items-center gap-5">
               {SOCIAL_LINKS.map(({ href, icon: Icon, label }) => (
@@ -146,7 +141,7 @@ export function Hero() {
                 </motion.a>
               ))}
             </div>
-          </motion.div>
+          </BlurFade>
         </div>
       </div>
 

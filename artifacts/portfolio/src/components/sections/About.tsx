@@ -1,9 +1,11 @@
+import { useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Code2, Layers, Zap } from "lucide-react";
-import { yearsLabel } from "@/lib/experience";
+import { ArrowUpRight, Cloud, Code2, Cpu, Database, Layers, Monitor, Server, Zap } from "lucide-react";
+import { getYearsOfExperience, yearsLabel } from "@/lib/experience";
+import { AnimatedBeam } from "@/components/ui/animated-beam";
+import { BlurFade } from "@/components/ui/blur-fade";
+import { NumberTicker } from "@/components/ui/number-ticker";
 import { Particles } from "@/components/ui/particles";
-
-const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const HIGHLIGHTS = [
   { icon: Code2, label: `${yearsLabel()} Years`, desc: "Enterprise .NET development" },
@@ -12,29 +14,101 @@ const HIGHLIGHTS = [
 ];
 
 const STATS = [
-  { value: yearsLabel(), label: "Years Experience" },
-  { value: "60+", label: "Statim API Controllers" },
-  { value: "10+", label: "Downstream Integrations" },
-  { value: "15", label: "Statim Team Members" },
+  { value: getYearsOfExperience(), suffix: "", label: "Years Experience" },
+  { value: 60, suffix: "+", label: "Statim API Controllers" },
+  { value: 10, suffix: "+", label: "Downstream Integrations" },
+  { value: 15, suffix: "", label: "Statim Team Members" },
 ];
+
+function ArchitectureBeamCard() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const reactRef = useRef<HTMLDivElement>(null);
+  const deviceRef = useRef<HTMLDivElement>(null);
+  const apiRef = useRef<HTMLDivElement>(null);
+  const kafkaRef = useRef<HTMLDivElement>(null);
+  const dataRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <BlurFade
+      delay={0.22}
+      className="mt-14 glass-panel rounded-2xl border border-white/8 p-4 sm:p-6 md:p-8"
+    >
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
+        <p className="text-xs font-mono uppercase tracking-widest text-primary">
+          Integration Architecture
+        </p>
+        <p className="text-xs text-muted-foreground">
+          Client portals &amp; industrial devices connected through resilient .NET 8 services
+        </p>
+      </div>
+
+      <div
+        ref={containerRef}
+        className="relative flex flex-col md:flex-row items-center justify-between gap-6 md:gap-4 py-4"
+      >
+        {/* Left inputs */}
+        <div className="relative z-10 flex flex-wrap justify-center md:flex-col gap-2.5 sm:gap-4 md:gap-8">
+          <div
+            ref={reactRef}
+            className="flex items-center gap-2 rounded-xl border border-white/10 bg-background/90 px-3 py-2 sm:px-3.5 sm:py-2.5 text-xs font-mono shadow-lg"
+          >
+            <Monitor className="w-4 h-4 text-primary shrink-0" />
+            <span>React 18 UI</span>
+          </div>
+          <div
+            ref={deviceRef}
+            className="flex items-center gap-2 rounded-xl border border-white/10 bg-background/90 px-3 py-2 sm:px-3.5 sm:py-2.5 text-xs font-mono shadow-lg"
+          >
+            <Cpu className="w-4 h-4 text-teal-400 shrink-0" />
+            <span>RFID / SAP / Scanners</span>
+          </div>
+        </div>
+
+        {/* Center hub */}
+        <div
+          ref={apiRef}
+          className="relative z-10 flex items-center gap-2.5 sm:gap-3 rounded-2xl border border-primary/40 bg-primary/15 px-4 py-3 sm:px-5 sm:py-3.5 text-xs sm:text-sm font-semibold text-foreground shadow-[0_0_30px_rgba(140,90,255,0.2)]"
+        >
+          <Server className="w-4 h-4 sm:w-5 sm:h-5 text-primary shrink-0" />
+          <span>.NET 8 APIs &amp; Auth</span>
+        </div>
+
+        {/* Right outputs */}
+        <div className="relative z-10 flex flex-wrap justify-center md:flex-col gap-2.5 sm:gap-4 md:gap-8">
+          <div
+            ref={kafkaRef}
+            className="flex items-center gap-2 rounded-xl border border-white/10 bg-background/90 px-3 py-2 sm:px-3.5 sm:py-2.5 text-xs font-mono shadow-lg"
+          >
+            <Zap className="w-4 h-4 text-primary shrink-0" />
+            <span>Kafka &amp; Downstream</span>
+          </div>
+          <div
+            ref={dataRef}
+            className="flex items-center gap-2 rounded-xl border border-white/10 bg-background/90 px-3 py-2 sm:px-3.5 sm:py-2.5 text-xs font-mono shadow-lg"
+          >
+            <Database className="w-4 h-4 text-teal-400 shrink-0" />
+            <span className="inline-flex items-center gap-1.5">
+              SQL / AWS <Cloud className="w-3.5 h-3.5 text-muted-foreground" />
+            </span>
+          </div>
+        </div>
+
+        <AnimatedBeam containerRef={containerRef} fromRef={reactRef} toRef={apiRef} curvature={-24} duration={4.5} />
+        <AnimatedBeam containerRef={containerRef} fromRef={deviceRef} toRef={apiRef} curvature={24} duration={4.5} delay={0.6} />
+        <AnimatedBeam containerRef={containerRef} fromRef={apiRef} toRef={kafkaRef} curvature={-24} duration={4.5} delay={0.3} />
+        <AnimatedBeam containerRef={containerRef} fromRef={apiRef} toRef={dataRef} curvature={24} duration={4.5} delay={0.9} />
+      </div>
+    </BlurFade>
+  );
+}
 
 export function About() {
   const shouldReduceMotion = useReducedMotion();
 
-  const inView = (delay = 0) => ({
-    initial: { opacity: 0, y: shouldReduceMotion ? 0 : 32 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: "-80px" },
-    transition: { duration: 0.65, delay, ease: EASE },
-  });
-
   return (
     <section id="about" className="py-28 px-6 relative">
       <div className="container mx-auto max-w-5xl">
-        <motion.div
-          {...inView()}
-          className="grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-16 items-center"
-        >
+        <BlurFade className="grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-16 items-center">
           {/* Avatar + stats side */}
           <div className="flex flex-col gap-6">
             <div className="relative group">
@@ -75,29 +149,32 @@ export function About() {
 
             {/* Stats grid */}
             <div className="grid grid-cols-2 gap-3">
-              {STATS.map(({ value, label }) => (
-                <motion.div
+              {STATS.map(({ value, suffix, label }, index) => (
+                <BlurFade
                   key={label}
-                  {...inView(0.15)}
+                  delay={0.08 + index * 0.05}
                   className="glass-panel p-4 rounded-xl text-center border border-white/5 hover:border-primary/20 transition-colors duration-300"
                 >
-                  <p className="text-2xl font-extrabold text-primary">{value}</p>
+                  <p className="text-2xl font-extrabold text-primary">
+                    <NumberTicker value={value} className="text-primary" />
+                    {suffix}
+                  </p>
                   <p className="text-xs text-muted-foreground mt-0.5">{label}</p>
-                </motion.div>
+                </BlurFade>
               ))}
             </div>
           </div>
 
           {/* Text side */}
           <div className="space-y-8">
-            <motion.div {...inView(0.1)}>
+            <BlurFade delay={0.1}>
               <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-2">
                 Behind the code.
               </h2>
               <div className="w-20 h-1 bg-primary rounded-full" />
-            </motion.div>
+            </BlurFade>
 
-            <motion.div {...inView(0.18)} className="space-y-5 text-base md:text-lg text-muted-foreground">
+            <BlurFade delay={0.18} className="space-y-5 text-base md:text-lg text-muted-foreground">
               <p>
                 I'm <span className="text-foreground font-medium">Deepak Verma</span>,
                 a Senior Software Engineer at{" "}
@@ -126,10 +203,10 @@ export function About() {
                 TypeScript, SQL Server, and PostgreSQL, with Kafka, JWT/OAuth
                 security, Jenkins, Docker, and AWS for integration and delivery.
               </p>
-            </motion.div>
+            </BlurFade>
 
             {/* Highlight cards */}
-            <motion.div {...inView(0.26)} className="grid grid-cols-3 gap-4">
+            <BlurFade delay={0.26} className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
               {HIGHLIGHTS.map(({ icon: Icon, label, desc }) => (
                 <motion.div
                   key={label}
@@ -142,9 +219,9 @@ export function About() {
                   <p className="text-xs text-muted-foreground leading-tight">{desc}</p>
                 </motion.div>
               ))}
-            </motion.div>
+            </BlurFade>
 
-            <motion.div {...inView(0.32)}>
+            <BlurFade delay={0.32}>
               <a
                 href="#experience"
                 className="inline-flex items-center gap-2 text-primary font-medium hover:text-primary/80 transition-colors group"
@@ -152,9 +229,11 @@ export function About() {
                 See my experience
                 <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-200" />
               </a>
-            </motion.div>
+            </BlurFade>
           </div>
-        </motion.div>
+        </BlurFade>
+
+        <ArchitectureBeamCard />
       </div>
     </section>
   );

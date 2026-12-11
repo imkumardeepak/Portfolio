@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Button } from "@/components/ui/button";
+import { AnimatedShinyText } from "@/components/ui/animated-shiny-text";
+import { BlurFade } from "@/components/ui/blur-fade";
 import { Input } from "@/components/ui/input";
+import { Meteors } from "@/components/ui/meteors";
+import { ShimmerButton } from "@/components/ui/shimmer-button";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Send, Loader2, Mail, Phone, Github, Linkedin } from "lucide-react";
-import { Meteors } from "@/components/ui/meteors";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -80,15 +82,11 @@ export function Contact() {
         />
       </div>
       <div className="container mx-auto max-w-4xl relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6, ease: EASE }}
-          className="text-center mb-16"
-        >
-          <div className="inline-block mb-4 px-4 py-1.5 rounded-full glass-panel border-primary/20 text-primary text-sm font-mono tracking-wide">
-            Get In Touch
+        <BlurFade className="text-center mb-16">
+          <div className="inline-block mb-4 px-4 py-1.5 rounded-full glass-panel border-primary/20">
+            <AnimatedShinyText className="mx-0 max-w-none text-primary/90 via-white/95 text-sm font-mono tracking-wide">
+              Get In Touch
+            </AnimatedShinyText>
           </div>
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
             Let's build something together.
@@ -98,7 +96,7 @@ export function Contact() {
             Drop a message and I'll get back to you as soon as possible.
           </p>
           <p className="mt-4 text-sm font-mono text-primary">{AVAILABILITY}</p>
-        </motion.div>
+        </BlurFade>
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-12 items-start">
           {/* Contact info panel */}
@@ -177,11 +175,11 @@ export function Contact() {
               />
             </div>
 
-            <Button
+            <ShimmerButton
               type="submit"
-              size="lg"
               disabled={isSubmitting}
-              className="w-full rounded-xl gap-2 font-medium shadow-lg shadow-primary/20 hover:shadow-primary/35 transition-shadow duration-300"
+              borderRadius="0.75rem"
+              className="w-full py-3.5 text-sm font-medium shadow-lg shadow-primary/20 hover:shadow-primary/35 transition-shadow duration-300"
             >
               {isSubmitting ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -189,7 +187,7 @@ export function Contact() {
                 <Send className="w-4 h-4" />
               )}
               {isSubmitting ? "Sending..." : "Send Message"}
-            </Button>
+            </ShimmerButton>
           </motion.form>
         </div>
       </div>

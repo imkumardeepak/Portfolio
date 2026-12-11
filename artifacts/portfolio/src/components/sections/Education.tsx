@@ -1,7 +1,6 @@
-import { motion, useReducedMotion } from "framer-motion";
 import { Award, GraduationCap, TrendingDown, TrendingUp } from "lucide-react";
-
-const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+import { BlurFade } from "@/components/ui/blur-fade";
+import { ShineBorder } from "@/components/ui/shine-border";
 
 const EDUCATION = [
   {
@@ -36,27 +35,18 @@ const ACHIEVEMENTS = [
 ];
 
 export function Education() {
-  const shouldReduceMotion = useReducedMotion();
-
-  const inView = (delay = 0) => ({
-    initial: { opacity: 0, y: shouldReduceMotion ? 0 : 24 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: "-80px" },
-    transition: { duration: 0.6, delay, ease: EASE },
-  });
-
   return (
     <section id="education" className="py-28 px-6 relative bg-white/[0.015]">
       <div className="container mx-auto max-w-5xl">
-        <motion.div {...inView()} className="mb-14">
+        <BlurFade className="mb-14">
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-2">
             Education & wins.
           </h2>
           <div className="w-20 h-1 bg-secondary rounded-full" />
-        </motion.div>
+        </BlurFade>
 
         <div className="grid grid-cols-1 lg:grid-cols-[0.95fr_1.25fr] gap-8">
-          <motion.div {...inView(0.08)} className="space-y-4">
+          <BlurFade delay={0.08} className="space-y-4">
             {EDUCATION.map((item) => (
               <div
                 key={item.degree}
@@ -70,12 +60,13 @@ export function Education() {
                 <p className="mt-4 font-mono text-xs text-primary">{item.meta}</p>
               </div>
             ))}
-          </motion.div>
+          </BlurFade>
 
-          <motion.div
-            {...inView(0.14)}
-            className="glass-panel rounded-2xl border border-white/5 p-6 md:p-8"
+          <BlurFade
+            delay={0.14}
+            className="relative overflow-hidden glass-panel rounded-2xl border border-white/5 p-6 md:p-8"
           >
+            <ShineBorder shineColor={["#a78bfa", "#2dd4bf", "#8c5aff"]} borderWidth={1.5} duration={14} />
             <p className="mb-6 text-sm font-mono uppercase tracking-widest text-muted-foreground">
               Selected achievements
             </p>
@@ -89,7 +80,7 @@ export function Education() {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </BlurFade>
         </div>
       </div>
     </section>

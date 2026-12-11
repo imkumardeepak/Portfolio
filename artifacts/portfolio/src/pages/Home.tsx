@@ -7,17 +7,10 @@ import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
 import { Education } from "@/components/sections/Education";
 import { Contact } from "@/components/sections/Contact";
-import { motion, useScroll, useSpring } from "framer-motion";
 import { DotPattern } from "@/components/ui/dot-pattern";
+import { ScrollProgress } from "@/components/ui/scroll-progress";
 
 export default function Home() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 35,
-    restDelta: 0.001,
-  });
-
   return (
     <div className="relative min-h-screen bg-background selection:bg-primary/30 text-foreground overflow-x-hidden">
       {/* Global ambient background blobs */}
@@ -35,10 +28,7 @@ export default function Home() {
       </div>
 
       {/* Scroll progress bar */}
-      <motion.div
-        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary via-violet-400 to-primary origin-left z-50"
-        style={{ scaleX }}
-      />
+      <ScrollProgress />
 
       <Navbar />
 

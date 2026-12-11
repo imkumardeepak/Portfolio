@@ -1,7 +1,25 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Monitor, Server, Database, Wrench } from "lucide-react";
 import { yearsLabel } from "@/lib/experience";
+import { BlurFade } from "@/components/ui/blur-fade";
 import { MagicCard } from "@/components/ui/magic-card";
+import { Marquee } from "@/components/ui/marquee";
+
+const CORE_MARQUEE = [
+  ".NET 8",
+  "ASP.NET Core",
+  "C#",
+  "React 18",
+  "TypeScript",
+  "SQL Server",
+  "PostgreSQL",
+  "Apache Kafka",
+  "OAuth 2.0",
+  "Docker",
+  "AWS ECS",
+  "Jenkins CI/CD",
+  "RFID & SAP",
+];
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -103,20 +121,28 @@ export function Skills() {
   return (
     <section id="skills" className="py-28 px-6 relative bg-white/[0.015]">
       <div className="container mx-auto max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6, ease: EASE }}
-          className="mb-16 text-center"
-        >
+        <BlurFade className="mb-12 text-center">
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">
             Technical Arsenal.
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
             A comprehensive stack built over {yearsLabel()} years of enterprise development — from .NET microservices to modern frontend frameworks.
           </p>
-        </motion.div>
+        </BlurFade>
+
+        <Marquee
+          pauseOnHover
+          className="mb-12 [--duration:34s] [--gap:0.75rem] [mask-image:linear-gradient(to_right,transparent,white_12%,white_88%,transparent)]"
+        >
+          {CORE_MARQUEE.map((tech) => (
+            <span
+              key={tech}
+              className="px-3.5 py-1.5 text-xs font-mono rounded-full border border-primary/25 bg-primary/10 text-primary/90 whitespace-nowrap"
+            >
+              {tech}
+            </span>
+          ))}
+        </Marquee>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
           {SKILL_GROUPS.map((group, gi) => (
