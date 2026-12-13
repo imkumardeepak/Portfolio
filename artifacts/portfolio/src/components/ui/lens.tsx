@@ -54,17 +54,49 @@ export function Lens({
     return mousePosition;
   }, [isStatic, position, defaultPosition, isHovering, mousePosition]);
 
-  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setMousePosition({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
-  }, []);
+  const handleMouseMove = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (reduceMotion) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      setMousePosition({
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
+      });
+    },
+    [reduceMotion],
+  );
 
-  const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
-    if (e.key === "Escape") setIsHovering(false);
-  }, []);
+  const handleKeyDown = useCallback(
+    (e: React.KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsHovering(false);
+        return;
+      }
+      if (reduceMotion) return;
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        setIsHovering((value) => !value);
+        return;
+      }
+      const directions: Record<string, Position> = {
+        ArrowLeft: { x: -20, y: 0 },
+        ArrowRight: { x: 20, y: 0 },
+        ArrowUp: { x: 0, y: -20 },
+        ArrowDown: { x: 0, y: 20 },
+      };
+      const movement = directions[e.key];
+      const rect = containerRef.current?.getBoundingClientRect();
+      if (movement && rect) {
+        e.preventDefault();
+        setIsHovering(true);
+        setMousePosition((value) => ({
+          x: Math.max(0, Math.min(rect.width, value.x + movement.x)),
+          y: Math.max(0, Math.min(rect.height, value.y + movement.y)),
+        }));
+      }
+    },
+    [reduceMotion],
+  );
 
   const maskImage = useMotionTemplate`radial-gradient(circle ${
     lensSize / 2
@@ -77,6 +109,7 @@ export function Lens({
 
     return (
       <motion.div
+        aria-hidden="true"
         initial={{ opacity: 0, scale: 0.7 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.85 }}
@@ -111,21 +144,33 @@ export function Lens({
       }}
       onMouseLeave={() => setIsHovering(false)}
       onMouseMove={handleMouseMove}
+      onFocus={() => {
+        const rect = containerRef.current?.getBoundingClientRect();
+        if (!reduceMotion && rect) {
+          setMousePosition({ x: rect.width / 2, y: rect.height / 2 });
+          setIsHovering(true);
+        }
+      }}
+      onBlur={() => setIsHovering(false)}
       onKeyDown={handleKeyDown}
       role="region"
       aria-label={ariaLabel}
+      aria-description={
+        reduceMotion
+          ? undefined
+          : "Hover or focus to magnify. Use arrow keys to move the lens and Escape to dismiss."
+      }
       tabIndex={0}
     >
       {children}
-      {!reduceMotion && (
-        isStatic || defaultPosition ? (
+      {!reduceMotion &&
+        (isStatic || defaultPosition ? (
           lensContent
         ) : (
           <AnimatePresence mode="popLayout">
             {isHovering && lensContent}
           </AnimatePresence>
-        )
-      )}
+        ))}
     </div>
   );
 }

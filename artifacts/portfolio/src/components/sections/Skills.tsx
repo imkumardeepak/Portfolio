@@ -1,57 +1,38 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { Component, lazy, Suspense, useRef, type ReactNode } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { Monitor, Server, Database, Wrench } from "lucide-react";
-import { FaAws, FaDatabase, FaMicrosoft } from "react-icons/fa6";
-import {
-  SiAngular,
-  SiApachekafka,
-  SiDocker,
-  SiDotnet,
-  SiGithubactions,
-  SiGraphql,
-  SiJavascript,
-  SiJenkins,
-  SiKubernetes,
-  SiMongodb,
-  SiNextdotjs,
-  SiPostgresql,
-  SiReact,
-  SiReacthookform,
-  SiRedux,
-  SiSharp,
-  SiTailwindcss,
-  SiTypescript,
-} from "react-icons/si";
 import { yearsLabel } from "@/lib/experience";
 import { SectionHeader } from "@/components/layout/SectionHeader";
 import { BorderBeam } from "@/components/ui/border-beam";
-import { IconCloud } from "@/components/ui/icon-cloud";
 import { MagicCard } from "@/components/ui/magic-card";
 import { Marquee } from "@/components/ui/marquee";
 import { cn } from "@/lib/utils";
 
-const TECH_CLOUD_ICONS = [
-  <SiDotnet key="dotnet" size={64} color="#a78bfa" />,
-  <SiSharp key="csharp" size={64} color="#c4b5fd" />,
-  <SiReact key="react" size={64} color="#38bdf8" />,
-  <SiTypescript key="ts" size={64} color="#60a5fa" />,
-  <SiJavascript key="js" size={64} color="#facc15" />,
-  <SiNextdotjs key="next" size={64} color="#f8fafc" />,
-  <SiAngular key="angular" size={64} color="#f87171" />,
-  <SiRedux key="redux" size={64} color="#a78bfa" />,
-  <SiTailwindcss key="tw" size={64} color="#2dd4bf" />,
-  <SiReacthookform key="rhf" size={64} color="#f472b6" />,
-  <SiPostgresql key="pg" size={64} color="#60a5fa" />,
-  <SiMongodb key="mongo" size={64} color="#34d399" />,
-  <FaDatabase key="sql" size={58} color="#c4b5fd" />,
-  <SiApachekafka key="kafka" size={64} color="#e2e8f0" />,
-  <SiGraphql key="graphql" size={64} color="#f472b6" />,
-  <SiDocker key="docker" size={64} color="#38bdf8" />,
-  <SiKubernetes key="k8s" size={64} color="#60a5fa" />,
-  <SiJenkins key="jenkins" size={64} color="#fb7185" />,
-  <SiGithubactions key="gha" size={64} color="#38bdf8" />,
-  <FaAws key="aws" size={60} color="#fbbf24" />,
-  <FaMicrosoft key="azure" size={58} color="#38bdf8" />,
-];
+const SkillsIconCloud = lazy(() => import("./SkillsIconCloud"));
+
+function CloudPlaceholder() {
+  return (
+    <div
+      aria-hidden="true"
+      className="aspect-square w-full rounded-full border border-primary/15 bg-[radial-gradient(circle_at_center,rgba(140,90,255,0.08),transparent_70%)]"
+    />
+  );
+}
+
+class CloudErrorBoundary extends Component<
+  { children: ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    return this.state.failed ? <CloudPlaceholder /> : this.props.children;
+  }
+}
 
 const CORE_MARQUEE_SECONDARY = [
   "JWT / RBAC",
@@ -180,9 +161,14 @@ const SKILL_GROUPS = [
 
 export function Skills() {
   const shouldReduceMotion = useReducedMotion();
+  const cloudRef = useRef<HTMLDivElement>(null);
+  const loadCloud = useInView(cloudRef, { once: true, margin: "320px" });
 
   return (
-    <section id="skills" className="py-24 md:py-28 px-6 relative bg-white/[0.015]">
+    <section
+      id="skills"
+      className="py-24 md:py-28 px-6 relative bg-white/[0.015]"
+    >
       <div className="container mx-auto max-w-6xl">
         <SectionHeader
           eyebrow="Core Capabilities"
@@ -201,7 +187,17 @@ export function Skills() {
               aria-hidden="true"
               className="pointer-events-none absolute inset-10 rounded-full bg-primary/10 blur-3xl"
             />
-            <IconCloud icons={TECH_CLOUD_ICONS} className="w-full max-w-[340px]" />
+            <div ref={cloudRef} className="aspect-square w-full max-w-[340px]">
+              {loadCloud ? (
+                <CloudErrorBoundary>
+                  <Suspense fallback={<CloudPlaceholder />}>
+                    <SkillsIconCloud />
+                  </Suspense>
+                </CloudErrorBoundary>
+              ) : (
+                <CloudPlaceholder />
+              )}
+            </div>
             <p className="mt-2 text-[11px] font-mono text-muted-foreground text-center">
               Drag to spin · Click an icon to focus
             </p>
@@ -216,10 +212,13 @@ export function Skills() {
                 Interactive Stack Sphere
               </p>
               <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-                From .NET 8 microservices &amp; Kafka streams to React interfaces and industrial hardware.
+                From .NET 8 microservices &amp; Kafka streams to React
+                interfaces and industrial hardware.
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Built across BFSI insurance platforms, SAP-integrated FMCG operations, and real-time factory automation—combining secure API design, relational databases, and cloud CI/CD delivery.
+                Built across BFSI insurance platforms, SAP-integrated FMCG
+                operations, and real-time factory automation—combining secure
+                API design, relational databases, and cloud CI/CD delivery.
               </p>
             </div>
 
@@ -267,14 +266,21 @@ export function Skills() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.55, delay: gi * 0.07, ease: EASE }}
-                whileHover={shouldReduceMotion ? {} : { y: -4, transition: { duration: 0.2 } }}
+                whileHover={
+                  shouldReduceMotion
+                    ? {}
+                    : { y: -4, transition: { duration: 0.2 } }
+                }
                 className={cn(
                   "group h-full cursor-default",
                   isWideCard ? "lg:col-span-3" : "lg:col-span-2",
                   gi === 4 && "sm:col-span-2 lg:col-span-3",
                 )}
               >
-                <MagicCard className="h-full border-white/8" contentClassName="p-6">
+                <MagicCard
+                  className="h-full border-white/8"
+                  contentClassName="p-6"
+                >
                   <div className="relative flex items-center gap-3 mb-5 pb-4 border-b border-border">
                     <div className="p-2 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors duration-300">
                       <group.icon className="w-4 h-4 text-primary" />
@@ -285,16 +291,24 @@ export function Skills() {
                   <ul
                     className={cn(
                       "relative gap-y-2 gap-x-4",
-                      isWideCard ? "grid grid-cols-1 sm:grid-cols-2" : "space-y-2",
+                      isWideCard
+                        ? "grid grid-cols-1 sm:grid-cols-2"
+                        : "space-y-2",
                     )}
                   >
                     {group.skills.map((skill, si) => (
                       <motion.li
                         key={skill}
-                        initial={{ opacity: 0, x: shouldReduceMotion ? 0 : -10 }}
+                        initial={{
+                          opacity: 0,
+                          x: shouldReduceMotion ? 0 : -10,
+                        }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 0.3, delay: gi * 0.06 + si * 0.03 }}
+                        transition={{
+                          duration: 0.3,
+                          delay: gi * 0.06 + si * 0.03,
+                        }}
                         className="flex items-center gap-2.5 text-sm text-muted-foreground group-hover:text-foreground/85 transition-colors duration-200"
                       >
                         <div className="w-1.5 h-1.5 rounded-full bg-primary/50 flex-shrink-0 group-hover:bg-primary transition-colors duration-300" />

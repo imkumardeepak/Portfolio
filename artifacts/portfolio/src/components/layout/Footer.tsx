@@ -3,6 +3,7 @@ import { ArrowUp, Github, Linkedin, Mail, Phone } from "lucide-react";
 import { AnimatedShinyText } from "@/components/ui/animated-shiny-text";
 import { Dock, DockIcon } from "@/components/ui/dock";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { useReducedMotionPreference } from "@/hooks/use-reduced-motion-preference";
 
 const FOOTER_NAV = [
   { label: "About", href: "#about" },
@@ -15,25 +16,37 @@ const FOOTER_NAV = [
 
 const FOOTER_LINKS = [
   { href: "https://github.com/imkumardeepak", icon: Github, label: "GitHub" },
-  { href: "https://www.linkedin.com/in/amikumardeepak/", icon: Linkedin, label: "LinkedIn" },
+  {
+    href: "https://www.linkedin.com/in/amikumardeepak/",
+    icon: Linkedin,
+    label: "LinkedIn",
+  },
   { href: "mailto:amikumardeepak@gmail.com", icon: Mail, label: "Email" },
   { href: "tel:+918409671140", icon: Phone, label: "Phone" },
 ];
 
-function scrollToSection(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
+function scrollToSection(
+  e: React.MouseEvent<HTMLAnchorElement>,
+  href: string,
+  reduceMotion: boolean,
+) {
   e.preventDefault();
   if (href === "#top") {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "instant" : "smooth" });
     return;
   }
   const target = document.getElementById(href.slice(1));
   if (target) {
-    window.scrollTo({ top: target.offsetTop - 80, behavior: "smooth" });
+    window.scrollTo({
+      top: target.offsetTop - 80,
+      behavior: reduceMotion ? "instant" : "smooth",
+    });
   }
 }
 
 export function Footer() {
   const isMobile = useIsMobile();
+  const shouldReduceMotion = useReducedMotionPreference();
 
   return (
     <footer className="relative z-10 bg-background/95 pt-10 sm:pt-14 pb-8 sm:pb-10 px-6">
@@ -50,7 +63,7 @@ export function Footer() {
           <div className="space-y-2">
             <a
               href="#top"
-              onClick={(e) => scrollToSection(e, "#top")}
+              onClick={(e) => scrollToSection(e, "#top", shouldReduceMotion)}
               className="inline-block text-xl font-bold tracking-tight text-foreground hover:text-primary transition-colors"
             >
               Deepak Verma
@@ -59,7 +72,10 @@ export function Footer() {
               Senior Full Stack .NET Developer
             </p>
             <div className="inline-flex items-center gap-2 pt-1">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
+              <span
+                className="h-2 w-2 rounded-full bg-emerald-400"
+                aria-hidden="true"
+              />
               <AnimatedShinyText className="mx-0 max-w-none text-xs font-mono uppercase tracking-wider text-emerald-400/90 via-white/95">
                 Open to relocation across India
               </AnimatedShinyText>
@@ -105,7 +121,7 @@ export function Footer() {
             <a
               key={item.label}
               href={item.href}
-              onClick={(e) => scrollToSection(e, item.href)}
+              onClick={(e) => scrollToSection(e, item.href, shouldReduceMotion)}
               className="min-h-[36px] inline-flex items-center text-xs font-mono text-muted-foreground hover:text-primary transition-colors"
             >
               {item.label}
@@ -126,7 +142,7 @@ export function Footer() {
             </p>
             <a
               href="#top"
-              onClick={(e) => scrollToSection(e, "#top")}
+              onClick={(e) => scrollToSection(e, "#top", shouldReduceMotion)}
               className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-foreground/80 hover:border-primary/40 hover:text-primary transition-colors"
             >
               <span>Top</span>
